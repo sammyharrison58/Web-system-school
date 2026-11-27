@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Student Dashboard')}"></head>
+<body>
+<div class="app-layout">
+    <div th:replace="~{fragments/layout :: sidebar('STUDENT', 'dashboard')}"></div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1 th:text="'Welcome, ' + ${student.fullName}">Welcome</h1>
+            <p th:text="${semester}">Semester</p>
+        </div>
+
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="label">Registered Units</div>
+                <div class="value" th:text="${registrations.size()}">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Total Credits</div>
+                <div class="value" th:text="${credits}">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Credit Limit</div>
+                <div class="value" th:text="${student.minCredits} + ' – ' + ${student.maxCredits}">12–24</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">My Registered Units</div>
+            <div class="card-body" th:if="${registrations.empty}">
+                <p style="color:var(--text-muted)">No courses registered yet.
+                    <a th:href="@{/student/courses}">Register now →</a></p>
+            </div>
+            <table th:if="${!registrations.empty}">
+                <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Title</th>
+                    <th>Credits</th>
+                    <th>Lecturer</th>
+                    <th>Schedule</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="r : ${registrations}">
+                    <td><strong th:text="${r.course.courseCode}">CCS3201</strong></td>
+                    <td th:text="${r.course.title}">Title</td>
+                    <td th:text="${r.course.creditHours}">3</td>
+                    <td th:text="${r.course.lecturer != null ? r.course.lecturer.fullName : '—'}">Lecturer</td>
+                    <td>
+                        <span th:if="${r.course.schedule != null}"
+                              th:text="${r.course.schedule.timeSlot} + ' @ ' + ${r.course.schedule.room}">Mon 08:00</span>
+                        <span th:if="${r.course.schedule == null}" class="badge badge-muted">Not scheduled</span>
+                    </td>
+                    <td>
+                        <form th:action="@{/student/drop}" method="post" style="display:inline"
+                              onsubmit="return confirm('Drop this course?')">
+                            <input type="hidden" name="courseCode" th:value="${r.course.courseCode}">
+                            <button type="submit" class="btn btn-sm btn-danger">Drop</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

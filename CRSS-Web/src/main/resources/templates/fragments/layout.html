@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' – CRSS'">CRSS</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+<div th:fragment="sidebar(role, active)" class="sidebar">
+    <div class="sidebar-brand">
+        <h2>CRSS</h2>
+        <span>SPAS Portal</span>
+    </div>
+    <nav class="sidebar-nav">
+        <!-- Student -->
+        <th:block th:if="${role == 'STUDENT'}">
+            <a th:href="@{/student/dashboard}" th:classappend="${active == 'dashboard'} ? 'active'">
+                <span>📊</span> <span>Dashboard</span>
+            </a>
+            <a th:href="@{/student/courses}" th:classappend="${active == 'courses'} ? 'active'">
+                <span>📚</span> <span>Register Courses</span>
+            </a>
+            <a th:href="@{/student/timetable}" th:classappend="${active == 'timetable'} ? 'active'">
+                <span>📅</span> <span>My Timetable</span>
+            </a>
+        </th:block>
+        <!-- Lecturer -->
+        <th:block th:if="${role == 'LECTURER'}">
+            <a th:href="@{/lecturer/dashboard}" th:classappend="${active == 'dashboard'} ? 'active'">
+                <span>📊</span> <span>My Courses</span>
+            </a>
+            <a th:href="@{/lecturer/timetable}" th:classappend="${active == 'timetable'} ? 'active'">
+                <span>📅</span> <span>Teaching Timetable</span>
+            </a>
+        </th:block>
+        <!-- CoD -->
+        <th:block th:if="${role == 'COD'}">
+            <a th:href="@{/cod/dashboard}" th:classappend="${active == 'dashboard'} ? 'active'">
+                <span>📊</span> <span>Dashboard</span>
+            </a>
+            <a th:href="@{/cod/courses}" th:classappend="${active == 'courses'} ? 'active'">
+                <span>📚</span> <span>Manage Courses</span>
+            </a>
+            <a th:href="@{/cod/enrolments}" th:classappend="${active == 'enrolments'} ? 'active'">
+                <span>📝</span> <span>Enrolments</span>
+            </a>
+            <a th:href="@{/cod/students}" th:classappend="${active == 'students'} ? 'active'">
+                <span>👥</span> <span>Students</span>
+            </a>
+            <a th:href="@{/cod/staff}" th:classappend="${active == 'staff'} ? 'active'">
+                <span>🗓️</span> <span>Staff / Time Tabler</span>
+            </a>
+        </th:block>
+        <!-- Time Tabler -->
+        <th:block th:if="${role == 'TIMETABLER'}">
+            <a th:href="@{/timetabler/dashboard}" th:classappend="${active == 'dashboard'} ? 'active'">
+                <span>📊</span> <span>Dashboard</span>
+            </a>
+            <a th:href="@{/timetabler/master}" th:classappend="${active == 'master'} ? 'active'">
+                <span>📅</span> <span>Master Timetable</span>
+            </a>
+            <a th:href="@{/timetabler/edit}" th:classappend="${active == 'edit'} ? 'active'">
+                <span>✏️</span> <span>Create / Edit Schedules</span>
+            </a>
+        </th:block>
+    </nav>
+    <div class="sidebar-footer">
+        <div class="user-name" th:text="${#authentication.name}">User</div>
+        <div class="user-role" th:text="${role}">Role</div>
+        <a th:href="@{/logout}">Sign out</a>
+    </div>
+</div>
+</body>
+</html>

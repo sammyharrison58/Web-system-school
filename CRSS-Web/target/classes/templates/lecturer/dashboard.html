@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My Courses')}"></head>
+<body>
+<div class="app-layout">
+    <div th:replace="~{fragments/layout :: sidebar('LECTURER', 'dashboard')}"></div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1 th:text="'Welcome, ' + ${lecturer.fullName}">Welcome</h1>
+            <p>Your assigned courses</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Assigned Courses</div>
+            <div class="card-body" th:if="${courses.empty}">
+                <p style="color:var(--text-muted)">No courses assigned yet.</p>
+            </div>
+            <table th:if="${!courses.empty}">
+                <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Title</th>
+                    <th>Credits</th>
+                    <th>Seats</th>
+                    <th>Schedule</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="c : ${courses}">
+                    <td><strong th:text="${c.courseCode}">CCS3201</strong></td>
+                    <td th:text="${c.title}">Title</td>
+                    <td th:text="${c.creditHours}">3</td>
+                    <td th:text="${c.remainingSeats} + '/' + ${c.capacity}">30/40</td>
+                    <td>
+                        <span th:if="${c.schedule != null}"
+                              th:text="${c.schedule.timeSlot} + ' @ ' + ${c.schedule.room}">Mon 08:00</span>
+                        <span th:if="${c.schedule == null}" class="badge badge-muted">Not scheduled</span>
+                    </td>
+                    <td>
+                        <a th:href="@{/lecturer/course/{id}/students(id=${c.id})}"
+                           class="btn btn-sm btn-outline">View Students</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

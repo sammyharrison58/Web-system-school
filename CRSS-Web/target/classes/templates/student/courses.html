@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Register Courses')}"></head>
+<body>
+<div class="app-layout">
+    <div th:replace="~{fragments/layout :: sidebar('STUDENT', 'courses')}"></div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Course Registration</h1>
+            <p th:text="'Select courses for ' + ${semester}">Semester</p>
+        </div>
+
+        <div th:if="${success}" class="alert alert-success" style="white-space:pre-line" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <form th:action="@{/student/register}" method="post">
+            <div class="card">
+                <div class="card-header">
+                    Available Courses
+                    <button type="submit" class="btn btn-sm btn-primary">Register Selected</button>
+                </div>
+                <div class="card-body">
+                    <div class="checkbox-list">
+                        <label th:each="c : ${courses}" class="checkbox-item"
+                               th:classappend="${registeredCodes.contains(c.courseCode)} ? 'registered'">
+                            <input type="checkbox" name="courseCodes" th:value="${c.courseCode}"
+                                   th:disabled="${registeredCodes.contains(c.courseCode)}">
+                            <div class="course-info">
+                                <div class="code" th:text="${c.courseCode}">CCS3201</div>
+                                <div class="title" th:text="${c.title}">Title</div>
+                                <div class="meta">
+                                    <span th:text="${c.creditHours} + ' credits'"></span> ·
+                                    <span th:text="${c.remainingSeats} + '/' + ${c.capacity} + ' seats'"></span> ·
+                                    <span th:text="${c.lecturer != null ? c.lecturer.fullName : 'Unassigned'}"></span>
+                                    <span th:if="${!c.prerequisites.empty}">
+                                        · Prereq: <span th:text="${#strings.listJoin(c.prerequisites, ', ')}"></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

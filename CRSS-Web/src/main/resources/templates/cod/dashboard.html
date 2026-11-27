@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('CoD Dashboard')}"></head>
+<body>
+<div class="app-layout">
+    <div th:replace="~{fragments/layout :: sidebar('COD', 'dashboard')}"></div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1 th:text="'Welcome, ' + ${cod.fullName}">Welcome</h1>
+            <p>Chairman of Department – Overview</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="label">Courses</div>
+                <div class="value" th:text="${courseCount}">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Students</div>
+                <div class="value" th:text="${studentCount}">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Lecturers</div>
+                <div class="value" th:text="${lecturerCount}">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Confirmed Enrolments</div>
+                <div class="value" th:text="${regCount}">0</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Quick Actions</div>
+            <div class="card-body" style="display:flex;gap:1rem;flex-wrap:wrap">
+                <a th:href="@{/cod/courses}" class="btn btn-primary">Manage Courses</a>
+                <a th:href="@{/cod/enrolments}" class="btn btn-outline">View Enrolments</a>
+                <a th:href="@{/cod/students}" class="btn btn-outline">Manage Students</a>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

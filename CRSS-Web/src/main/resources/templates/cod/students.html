@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Students')}"></head>
+<body>
+<div class="app-layout">
+    <div th:replace="~{fragments/layout :: sidebar('COD', 'students')}"></div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Students</h1>
+            <p>Manage credit limits</p>
+        </div>
+
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+
+        <div class="card">
+            <div class="card-header">All Students</div>
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Min Credits</th>
+                    <th>Max Credits</th>
+                    <th>Update</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="s : ${students}">
+                    <td th:text="${s.username}">STU001</td>
+                    <td th:text="${s.fullName}">Name</td>
+                    <td th:text="${s.email}">email</td>
+                    <td colspan="3">
+                        <form th:action="@{/cod/students/credits}" method="post"
+                              style="display:flex;gap:0.5rem;align-items:center">
+                            <input type="hidden" name="studentId" th:value="${s.id}">
+                            <input type="number" name="minCredits" th:value="${s.minCredits}"
+                                   min="0" max="30" style="width:70px;padding:0.35rem;border-radius:6px;border:1px solid var(--border)">
+                            <input type="number" name="maxCredits" th:value="${s.maxCredits}"
+                                   min="1" max="40" style="width:70px;padding:0.35rem;border-radius:6px;border:1px solid var(--border)">
+                            <button type="submit" class="btn btn-sm btn-outline">Save</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

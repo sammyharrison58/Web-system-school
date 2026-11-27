@@ -1,0 +1,18 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Run CRSS Web (Java 17)",
+            "request": "launch",
+            "mainClass": "com.spas.crss.CrssApplication",
+            "projectName": "crss-web",
+            "preLaunchTask": "CRSS: Build",
+            "serverReadyAction": {
+                "action": "openExternally",
+                "pattern": "Tomcat started on port ([0-9]+)",
+                "uriFormat": "http://localhost:%s"
+            }
+        }
+    ]
+}

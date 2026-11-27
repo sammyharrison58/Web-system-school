@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Time Tabler Dashboard')}"></head>
+<body>
+<div class="app-layout">
+    <div th:replace="~{fragments/layout :: sidebar('TIMETABLER', 'dashboard')}"></div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1 th:text="'Welcome, ' + ${timetabler.fullName}">Welcome</h1>
+            <p th:text="'Time Tabler – ' + ${semester}">Semester</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="label">Total Courses</div>
+                <div class="value" th:text="${courseCount}">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Scheduled</div>
+                <div class="value" th:text="${scheduledCount}">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Unscheduled</div>
+                <div class="value" th:text="${unscheduledCount}">0</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Quick Actions</div>
+            <div class="card-body" style="display:flex;gap:1rem;flex-wrap:wrap">
+                <a th:href="@{/timetabler/master}" class="btn btn-primary">View Master Timetable</a>
+                <a th:href="@{/timetabler/edit}" class="btn btn-outline">Create / Edit Schedules</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Your Role</div>
+            <div class="card-body">
+                <p style="color:var(--text-muted);font-size:0.95rem">
+                    As Time Tabler you build and maintain the <strong>master timetable</strong>.
+                    Assign day, time and room to each course. Changes are immediately visible
+                    to students and lecturers on their personal timetables.
+                    The system prevents room and lecturer double-booking.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

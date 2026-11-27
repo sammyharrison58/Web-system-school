@@ -1,0 +1,39 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "CRSS: Build",
+			"type": "shell",
+			"command": "${workspaceFolder}\\CRSS-Web\\mvnw.cmd",
+			"args": [
+				"-DskipTests",
+				"compile"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}\\CRSS-Web",
+				"env": {
+					"JAVA_HOME": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.21.10002-hotspot",
+					"PATH": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.21.10002-hotspot\\bin;${env:PATH}"
+				}
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Run CRSS Web",
+			"type": "shell",
+			"command": "${workspaceFolder}\\CRSS-Web\\mvnw.cmd",
+			"args": [
+				"spring-boot:run"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}\\CRSS-Web",
+				"env": {
+					"JAVA_HOME": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.21.10002-hotspot",
+					"PATH": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.21.10002-hotspot\\bin;${env:PATH}"
+				}
+			},
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

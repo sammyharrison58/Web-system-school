@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Enrolments')}"></head>
+<body>
+<div class="app-layout">
+    <div th:replace="~{fragments/layout :: sidebar('COD', 'enrolments')}"></div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Student Enrolments</h1>
+            <p>All registration records</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header" th:text="${registrations.size()} + ' records'">Records</div>
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student</th>
+                    <th>Course</th>
+                    <th>Status</th>
+                    <th>Registered At</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="r : ${registrations}">
+                    <td th:text="${r.id}">1</td>
+                    <td th:text="${r.student.username} + ' – ' + ${r.student.fullName}">STU001</td>
+                    <td th:text="${r.course.courseCode}">CCS3201</td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${r.status.name() == 'CONFIRMED'} ? 'badge-success' :
+                                               (${r.status.name() == 'DROPPED'} ? 'badge-danger' : 'badge-warning')"
+                              th:text="${r.status}">CONFIRMED</span>
+                    </td>
+                    <td th:text="${#temporals.format(r.registeredAt, 'dd MMM yyyy HH:mm')}">date</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

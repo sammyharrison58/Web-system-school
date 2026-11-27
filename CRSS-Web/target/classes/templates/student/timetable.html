@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My Timetable')}"></head>
+<body>
+<div class="app-layout">
+    <div th:replace="~{fragments/layout :: sidebar('STUDENT', 'timetable')}"></div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Weekly Timetable</h1>
+            <p th:text="${credits} + ' credits across ' + ${registrations.size()} + ' units'">Credits</p>
+        </div>
+
+        <div class="timetable-grid">
+            <div th:each="entry : ${timetable}" class="day-column">
+                <div class="day-header" th:text="${entry.key}">Monday</div>
+                <div class="day-body">
+                    <div th:if="${entry.value.empty}" class="empty-day">Free</div>
+                    <div th:each="slot : ${entry.value}" class="slot">
+                        <div class="time" th:text="${slot.time}">08:00–10:00</div>
+                        <div class="code" th:text="${slot.code}">CCS3201</div>
+                        <div th:text="${slot.title}">Title</div>
+                        <div class="room" th:text="'Room: ' + ${slot.room}">Room</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

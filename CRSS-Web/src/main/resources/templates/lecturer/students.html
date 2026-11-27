@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Student List')}"></head>
+<body>
+<div class="app-layout">
+    <div th:replace="~{fragments/layout :: sidebar('LECTURER', 'dashboard')}"></div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1 th:text="'Students – ' + ${course.courseCode}">Students</h1>
+            <p th:text="${course.title}">Title</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header" th:text="${students.size()} + ' registered students'">Students</div>
+            <div class="card-body" th:if="${students.empty}">
+                <p style="color:var(--text-muted)">No students registered yet.</p>
+            </div>
+            <table th:if="${!students.empty}">
+                <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="s : ${students}">
+                    <td th:text="${s.username}">STU001</td>
+                    <td th:text="${s.fullName}">Name</td>
+                    <td th:text="${s.email}">email</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <a th:href="@{/lecturer/dashboard}" class="btn btn-outline">← Back</a>
+    </div>
+</div>
+</body>
+</html>

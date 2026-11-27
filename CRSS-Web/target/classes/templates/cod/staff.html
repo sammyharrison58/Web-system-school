@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Staff / Time Tabler')}"></head>
+<body>
+<div class="app-layout">
+    <div th:replace="~{fragments/layout :: sidebar('COD', 'staff')}"></div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Staff &amp; Time Tabler</h1>
+            <p>Assign or remove the Time Tabler role</p>
+        </div>
+
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <!-- Current Time Tablers -->
+        <div class="card">
+            <div class="card-header">Current Time Tablers</div>
+            <div class="card-body" th:if="${timetablers.empty}">
+                <p style="color:var(--text-muted)">No Time Tabler assigned yet.</p>
+            </div>
+            <table th:if="${!timetablers.empty}">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="t : ${timetablers}">
+                    <td th:text="${t.username}">TT001</td>
+                    <td th:text="${t.fullName}">Name</td>
+                    <td th:text="${t.email}">email</td>
+                    <td>
+                        <form th:action="@{/cod/staff/remove-timetabler}" method="post"
+                              onsubmit="return confirm('Remove Time Tabler role? User will become a Lecturer.')">
+                            <input type="hidden" name="userId" th:value="${t.id}">
+                            <button type="submit" class="btn btn-sm btn-danger">Remove Role</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Assign from Lecturers -->
+        <div class="card">
+            <div class="card-header">Assign Time Tabler (from Lecturers)</div>
+            <div class="card-body">
+                <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1rem">
+                    Select a lecturer to promote to Time Tabler. They will be able to create and edit
+                    the master timetable for all students and lecturers.
+                </p>
+            </div>
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="l : ${lecturers}">
+                    <td th:text="${l.username}">LEC001</td>
+                    <td th:text="${l.fullName}">Name</td>
+                    <td th:text="${l.email}">email</td>
+                    <td>
+                        <form th:action="@{/cod/staff/assign-timetabler}" method="post">
+                            <input type="hidden" name="userId" th:value="${l.id}">
+                            <button type="submit" class="btn btn-sm btn-primary">Make Time Tabler</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

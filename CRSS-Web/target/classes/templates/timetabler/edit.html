@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Edit Schedules')}"></head>
+<body>
+<div class="app-layout">
+    <div th:replace="~{fragments/layout :: sidebar('TIMETABLER', 'edit')}"></div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Create / Edit Schedules</h1>
+            <p th:text="'Assign day, time and room for ' + ${semester}">Semester</p>
+        </div>
+
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <div class="card">
+            <div class="card-header">All Courses</div>
+            <table>
+                <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Title</th>
+                    <th>Lecturer</th>
+                    <th>Current Schedule</th>
+                    <th>Set / Change Schedule</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="c : ${courses}">
+                    <td><strong th:text="${c.courseCode}">CCS3201</strong></td>
+                    <td th:text="${c.title}">Title</td>
+                    <td th:text="${c.lecturer != null ? c.lecturer.fullName : '—'}">Lecturer</td>
+                    <td>
+                        <span th:if="${c.schedule != null}"
+                              th:text="${c.schedule.timeSlot} + ' @ ' + ${c.schedule.room}">Mon 08:00</span>
+                        <span th:if="${c.schedule == null}" class="badge badge-warning">Not set</span>
+                    </td>
+                    <td>
+                        <form th:action="@{/timetabler/schedule/save}" method="post"
+                              style="display:flex;flex-wrap:wrap;gap:0.4rem;align-items:center">
+                            <input type="hidden" name="courseId" th:value="${c.id}">
+                            <select name="day" required style="padding:0.3rem;border-radius:6px;border:1px solid var(--border);font-size:0.85rem">
+                                <option value="">Day</option>
+                                <option th:each="d : ${days}" th:value="${d}" th:text="${d}"
+                                        th:selected="${c.schedule != null and c.schedule.day == d}"></option>
+                            </select>
+                            <select name="startTime" required style="padding:0.3rem;border-radius:6px;border:1px solid var(--border);font-size:0.85rem">
+                                <option value="">Start</option>
+                                <option th:each="t : ${startTimes}" th:value="${t}" th:text="${t}"
+                                        th:selected="${c.schedule != null and c.schedule.startTime == t}"></option>
+                            </select>
+                            <select name="endTime" required style="padding:0.3rem;border-radius:6px;border:1px solid var(--border);font-size:0.85rem">
+                                <option value="">End</option>
+                                <option th:each="t : ${endTimes}" th:value="${t}" th:text="${t}"
+                                        th:selected="${c.schedule != null and c.schedule.endTime == t}"></option>
+                            </select>
+                            <select name="room" required style="padding:0.3rem;border-radius:6px;border:1px solid var(--border);font-size:0.85rem">
+                                <option value="">Room</option>
+                                <option th:each="r : ${rooms}" th:value="${r}" th:text="${r}"
+                                        th:selected="${c.schedule != null and c.schedule.room == r}"></option>
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                        </form>
+                        <form th:if="${c.schedule != null}" th:action="@{/timetabler/schedule/clear}" method="post"
+                              style="margin-top:0.35rem"
+                              onsubmit="return confirm('Clear schedule for this course?')">
+                            <input type="hidden" name="courseId" th:value="${c.id}">
+                            <button type="submit" class="btn btn-sm btn-danger">Clear</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

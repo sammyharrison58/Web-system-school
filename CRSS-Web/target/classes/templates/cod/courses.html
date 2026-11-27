@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Manage Courses')}"></head>
+<body>
+<div class="app-layout">
+    <div th:replace="~{fragments/layout :: sidebar('COD', 'courses')}"></div>
+
+    <div class="main-content">
+        <div class="page-header">
+            <h1>Manage Courses</h1>
+            <p>Add courses, assign lecturers, generate schedule</p>
+        </div>
+
+        <div th:if="${success}" class="alert alert-success" style="white-space:pre-line" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <!-- Generate Schedule -->
+        <div class="card">
+            <div class="card-header">
+                Schedule Generation
+                <form th:action="@{/cod/schedule/generate}" method="post" style="display:inline">
+                    <button type="submit" class="btn btn-sm btn-primary"
+                            onclick="return confirm('Generate clash-free schedule for unscheduled courses?')">
+                        Generate Schedule
+                    </button>
+                </form>
+            </div>
+            <div class="card-body">
+                <p style="color:var(--text-muted);font-size:0.9rem">
+                    Assigns day, time and room to courses that do not yet have a schedule,
+                    respecting lecturer availability and room capacity.
+                </p>
+            </div>
+        </div>
+
+        <!-- Add Course -->
+        <div class="card">
+            <div class="card-header">Add New Course</div>
+            <div class="card-body">
+                <form th:action="@{/cod/courses/add}" method="post" class="inline-form">
+                    <div class="form-group">
+                        <label>Code</label>
+                        <input type="text" name="courseCode" required placeholder="CCS3401">
+                    </div>
+                    <div class="form-group" style="flex:2">
+                        <label>Title</label>
+                        <input type="text" name="title" required placeholder="Course Title">
+                    </div>
+                    <div class="form-group">
+                        <label>Credits</label>
+                        <input type="number" name="creditHours" value="3" min="1" max="6" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Capacity</label>
+                        <input type="number" name="capacity" value="40" min="1" required>
+                    </div>
+                    <div class="form-group" style="flex:1.5">
+                        <label>Prerequisites</label>
+                        <input type="text" name="prerequisites" placeholder="CCS3101, CCS3102">
+                    </div>
+                    <button type="submit" class="btn btn-success">Add</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Course List -->
+        <div class="card">
+            <div class="card-header">All Courses</div>
+            <table>
+                <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Title</th>
+                    <th>Credits</th>
+                    <th>Seats</th>
+                    <th>Lecturer</th>
+                    <th>Schedule</th>
+                    <th>Assign</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="c : ${courses}">
+                    <td><strong th:text="${c.courseCode}">CCS3201</strong></td>
+                    <td th:text="${c.title}">Title</td>
+                    <td th:text="${c.creditHours}">3</td>
+                    <td th:text="${c.remainingSeats} + '/' + ${c.capacity}">30/40</td>
+                    <td>
+                        <span th:if="${c.lecturer != null}" th:text="${c.lecturer.fullName}">Lecturer</span>
+                        <span th:if="${c.lecturer == null}" class="badge badge-warning">Unassigned</span>
+                    </td>
+                    <td>
+                        <span th:if="${c.schedule != null}"
+                              th:text="${c.schedule.timeSlot} + ' @ ' + ${c.schedule.room}">Mon 08:00</span>
+                        <span th:if="${c.schedule == null}" class="badge badge-muted">—</span>
+                    </td>
+                    <td>
+                        <form th:action="@{/cod/courses/assign}" method="post" style="display:flex;gap:0.4rem">
+                            <input type="hidden" name="courseId" th:value="${c.id}">
+                            <select name="lecturerId" required style="padding:0.3rem;border-radius:6px;border:1px solid var(--border);font-size:0.85rem">
+                                <option value="">Select…</option>
+                                <option th:each="l : ${lecturers}" th:value="${l.id}"
+                                        th:text="${l.fullName}"
+                                        th:selected="${c.lecturer != null and c.lecturer.id == l.id}"></option>
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-outline">Save</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>
