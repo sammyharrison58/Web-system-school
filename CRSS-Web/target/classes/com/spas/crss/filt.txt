@@ -1,0 +1,2 @@
+cd "F:\vscode projects\Web system school\CRSS-Web"
+java -jar .\target\crss-web-1.0.0.jar
