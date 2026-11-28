@@ -13,6 +13,7 @@ import java.util.List;
 public class DataSeeder {
 
     @Bean
+    @SuppressWarnings("null")
     CommandLineRunner initDatabase(UserRepository userRepo,
                                    CourseRepository courseRepo,
                                    ScheduleRepository scheduleRepo,
