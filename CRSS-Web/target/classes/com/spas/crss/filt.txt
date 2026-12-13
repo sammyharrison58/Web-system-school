@@ -1,2 +1,6 @@
 cd "F:\vscode projects\Web system school\CRSS-Web"
-java -jar .\target\crss-web-1.0.0.jar
+
+$env:JAVA_HOME="C:\Program Files\Eclipse Adoptium\jdk-25.0.4.101-hotspot"
+$env:PATH="$env:JAVA_HOME\bin;$env:PATH"
+
+.\mvnw.cmd spring-boot:run
