@@ -3,7 +3,7 @@
     "configurations": [
         {
             "type": "java",
-            "name": "Run CRSS Web (Java 17)",
+            "name": "Run CRSS Web (Java 25)",
             "request": "launch",
             "mainClass": "com.spas.crss.CrssApplication",
             "projectName": "crss-web",

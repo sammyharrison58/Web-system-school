@@ -3,7 +3,7 @@
 **Full-stack web application** for CCS 3201 Software Engineering Principles.
 
 Built with:
-- **Java 17** + **Spring Boot 3**
+- **Java 25** + **Spring Boot 3**
 - **Spring Security** (role-based login)
 - **Spring Data JPA** + **H2** in-memory database
 - **Thymeleaf** templates
@@ -53,7 +53,7 @@ Built with:
 ---
 
 ## Requirements
-- **Java 17** or later
+- **Java 25**
 - **Maven 3.6+**
 
 ---
@@ -75,7 +75,7 @@ Then open: **http://localhost:8081**
 
 ### Option 3 – Visual Studio Code
 1. Open the `CRSS-Web` folder as the workspace.
-2. Open `CrssApplication.java` and click **Run** above `main`, or select **Run CRSS Web (Java 17)** in the Run and Debug panel and press **F5**.
+2. Open `CrssApplication.java` and click **Run** above `main`, or select **Run CRSS Web (Java 25)** in the Run and Debug panel and press **F5**.
 3. VS Code builds with the Maven wrapper and opens the app at **http://localhost:8081**.
 
 ### Option 4 – Build JAR
