@@ -20,7 +20,7 @@ public class Course {
 
     private int creditHours = 3;
     private int capacity = 40;
-    private int remainingSeats = 40;
+    private int remainingSeats = 0;
 
     private String semester;
 
@@ -36,7 +36,8 @@ public class Course {
     @OneToOne(mappedBy = "course", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private Schedule schedule;
 
-    public Course() {}
+    public Course() {
+    }
 
     public Course(String courseCode, String title, int creditHours, int capacity, String semester) {
         this.courseCode = courseCode;
@@ -48,42 +49,94 @@ public class Course {
     }
 
     // Getters & Setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    public Long getId() {
+        return id;
+    }
 
-    public String getCourseCode() { return courseCode; }
-    public void setCourseCode(String courseCode) { this.courseCode = courseCode; }
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-    public String getTitle() { return title; }
-    public void setTitle(String title) { this.title = title; }
+    public String getCourseCode() {
+        return courseCode;
+    }
 
-    public int getCreditHours() { return creditHours; }
-    public void setCreditHours(int creditHours) { this.creditHours = creditHours; }
+    public void setCourseCode(String courseCode) {
+        this.courseCode = courseCode;
+    }
 
-    public int getCapacity() { return capacity; }
-    public void setCapacity(int capacity) { this.capacity = capacity; }
+    public String getTitle() {
+        return title;
+    }
 
-    public int getRemainingSeats() { return remainingSeats; }
-    public void setRemainingSeats(int remainingSeats) { this.remainingSeats = remainingSeats; }
+    public void setTitle(String title) {
+        this.title = title;
+    }
 
-    public String getSemester() { return semester; }
-    public void setSemester(String semester) { this.semester = semester; }
+    public int getCreditHours() {
+        return creditHours;
+    }
 
-    public List<String> getPrerequisites() { return prerequisites; }
-    public void setPrerequisites(List<String> prerequisites) { this.prerequisites = prerequisites; }
+    public void setCreditHours(int creditHours) {
+        this.creditHours = creditHours;
+    }
 
-    public User getLecturer() { return lecturer; }
-    public void setLecturer(User lecturer) { this.lecturer = lecturer; }
+    public int getCapacity() {
+        return capacity;
+    }
 
-    public Schedule getSchedule() { return schedule; }
-    public void setSchedule(Schedule schedule) { this.schedule = schedule; }
+    public void setCapacity(int capacity) {
+        this.capacity = capacity;
+    }
+
+    public int getRemainingSeats() {
+        return remainingSeats;
+    }
+
+    public void setRemainingSeats(int remainingSeats) {
+        this.remainingSeats = remainingSeats;
+    }
+
+    public String getSemester() {
+        return semester;
+    }
+
+    public void setSemester(String semester) {
+        this.semester = semester;
+    }
+
+    public List<String> getPrerequisites() {
+        return prerequisites;
+    }
+
+    public void setPrerequisites(List<String> prerequisites) {
+        this.prerequisites = prerequisites;
+    }
+
+    public User getLecturer() {
+        return lecturer;
+    }
+
+    public void setLecturer(User lecturer) {
+        this.lecturer = lecturer;
+    }
+
+    public Schedule getSchedule() {
+        return schedule;
+    }
+
+    public void setSchedule(Schedule schedule) {
+        this.schedule = schedule;
+    }
 
     public void decreaseSeats() {
-        if (remainingSeats > 0) remainingSeats--;
+        if (remainingSeats > 0)
+            remainingSeats--;
     }
 
     public void increaseSeats() {
-        if (remainingSeats < capacity) remainingSeats++;
+        if (remainingSeats < capacity)
+            remainingSeats++;
     }
 
     public boolean hasSeats() {

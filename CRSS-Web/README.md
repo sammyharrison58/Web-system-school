@@ -27,7 +27,7 @@ Built with:
 ### Student
 - Login & personal dashboard
 - View available courses with seats, lecturers, prerequisites
-- Register for multiple courses (checks capacity, prerequisites, timetable clashes, credit limits)
+- Register for multiple courses without eligibility checks
 - View weekly timetable
 - Drop courses
 
